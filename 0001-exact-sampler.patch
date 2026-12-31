@@ -1,0 +1,23 @@
+--- a/layerslip/volume.py
++++ b/layerslip/volume.py
+@@ -21,6 +21,20 @@
+         z0, y0, x0 = int(np.floor(z)), int(np.floor(y)), int(np.floor(x))
+         fz, fy, fx = z - z0, y - y0, x - x0
+         value = 0.0
++        # All eight corners typically lie within one loaded chunk. Reuse its
++        # slot and local coordinates. Preserve the baseline corner sum order.
++        if (0 <= z0 < last[0] and 0 <= y0 < last[1] and 0 <= x0 < last[2]):
++            dz, dy, dx = z0 % chunk[0], y0 % chunk[1], x0 % chunk[2]
++            if dz+1 < chunk[0] and dy+1 < chunk[1] and dx+1 < chunk[2]:
++                slot = slots[z0 // chunk[0], y0 // chunk[1], x0 // chunk[2]]
++                if slot >= 0:
++                    used[slot] = now
++                    for corner in range(8):
++                        a, b, c = corner >> 2, (corner >> 1) & 1, corner & 1
++                        value += (bank[slot, dz+a, dy+b, dx+c] * (fz if a else 1.0-fz)
++                                  * (fy if b else 1.0-fy) * (fx if c else 1.0-fx))
++                    out[i] = value
++                    continue
+         for corner in range(8):
+             a, b, c = corner >> 2, (corner >> 1) & 1, corner & 1
+             u, v, w = min(max(z0 + a, 0), last[0]), min(max(y0 + b, 0), last[1]), min(max(x0 + c, 0), last[2])

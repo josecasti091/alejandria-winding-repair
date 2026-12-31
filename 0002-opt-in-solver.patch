@@ -1,0 +1,119 @@
+--- a/fix_surface.py
++++ b/fix_surface.py
+@@ -56,6 +56,8 @@
+     parser.add_argument('--start', type=float, nargs=3, metavar=('Z', 'Y', 'X'), help='a point on the right sheet, in voxels of the scan')
+     parser.add_argument('--cut', action='store_true', help='leave out the parts that could not be brought back')
+     parser.add_argument('--cache-mb', type=int, default=1500)
++    parser.add_argument('--experimental-solver', action='store_true',
++                        help='opt in to iterative sparse solve with direct fallback (not bit-exact)')
+     args = parser.parse_args()
+     if os.path.exists(args.out):
+         sys.exit(f'{args.out} exists already')
+@@ -63,6 +65,10 @@
+     from layerslip import repair, slip, surface
+     from layerslip.volume import Volume
+ 
++    solver = None
++    if args.experimental_solver:
++        from layerslip.experimental_solver import integrate as solver
++
+     clock, shrink = time.time(), 2 ** args.level
+     given, spacing, meta = surface.load(args.surface, shrink)
+     points = surface.resample(given, spacing)
+@@ -78,12 +84,12 @@
+         k = np.hypot(rows - np.median(rows), columns - np.median(columns)).argmin()
+         start, source = points[rows[k], columns[k]].tolist(), 'sheet of most of the surface'
+     volume = Volume(args.prediction, args.cache_mb)
+-    found = slip.measure(points, start, volume)
++    found = slip.measure(points, start, volume, solver=solver)
+     if source.startswith('sheet'):
+         better = most_common_sheet(points, found)
+         if better:
+             start = better
+-            found = slip.measure(points, start, volume)
++            found = slip.measure(points, start, volume, solver=solver)
+     fixed, report = repair.repair(points, found)
+ 
+     known, area = found['known'], found['area']
+@@ -98,6 +104,8 @@
+                   nodes=int(found['mask'].sum()), share_known=round(float(area[known].sum() / area.sum()), 4),
+                   share_slipped=round(float(area[off].sum() / area.sum()), 4),
+                   share_not_brought_back=round(float(area[held].sum() / area.sum()), 4), cut=args.cut, level=args.level, seconds=round(time.time() - clock, 1))
++    if args.experimental_solver:
++        report['solver'] = 'experimental-preconditioned-cg'
+     surface.save(args.out, fixed, meta, out, shrink)
+     json.dump(dict(surface=os.path.abspath(args.surface), prediction=args.prediction, **report),
+               open(os.path.join(args.out, 'report.json'), 'w'), indent=1)
+--- a/layerslip/slip.py
++++ b/layerslip/slip.py
+@@ -103,8 +103,9 @@
+     return np.where(total > 0.2, (weight * offsets).sum(1) / np.maximum(total, 1e-6), 0)
+ 
+ 
+-def follow(rows, mask, centre):
++def follow(rows, mask, centre, solver=None):
+     """Distance along the normal from every node to the sheet the surface started on, and how well each node fits its links."""
++    solve = integrate if solver is None else solver
+     row, column = np.nonzero(mask)
+     around_start = ((abs(row - centre[0]) <= 3) & (abs(column - centre[1]) <= 3)).astype(float)
+     slip = np.zeros(len(rows))
+@@ -117,7 +118,7 @@
+             step, match, signal = steps(wave, a, b)
+             found.append((a, b, step, (0.002 + match ** 4 * signal) / span ** 0.5, match))
+         a, b, step, weight, match = (np.concatenate(k) for k in zip(*found))
+-        change, error = integrate(a, b, step, weight, around_start)
++        change, error = solve(a, b, step, weight, around_start)
+         slip = np.clip(slip + change, -FARTHEST, FARTHEST)
+         slip = slip + settle(rows, slip, mask)
+     slip = slip + settle(rows, slip, mask)
+@@ -134,7 +135,7 @@
+     return tuple(int(i[k]) for i in np.nonzero(mask)), float(distance[k])
+ 
+ 
+-def measure(points, start, volume):
++def measure(points, start, volume, solver=None):
+     """Slip of every node, in voxels along its normal, relative to the start point.
+ 
+     Returns a dictionary. `mask` marks the nodes of complete cells; `slip`, `agreement`, `misfit`, `known` and `normal`
+@@ -146,7 +147,7 @@
+     centre, miss = nearest_node(points, mask, start)
+     parts, _ = label(mask)
+     rows = profiles(volume, points[mask], normal[mask])
+-    slip, agreement, misfit = follow(rows, mask, centre)
++    slip, agreement, misfit = follow(rows, mask, centre, solver=solver)
+     signal = (np.abs(waves(around(rows, np.zeros(len(rows)), NEAR))) ** 2).sum(1)
+     known = (parts[mask] == parts[centre]) & (signal > 1e-6)
+     return dict(mask=mask, centre=centre, miss=miss, area=area[mask], normal=normal[mask], slip=slip,
+--- /dev/null
++++ b/layerslip/experimental_solver.py
+@@ -0,0 +1,30 @@
++"""Experimental, opt-in sparse graph integration with direct fallback.
++
++Original graph formulation: Connor/LayerSlip (MIT). Preconditioned numerical
++variant: José Castillejo / Proyecto Alejandría, AI-assisted development.
++Not bit-exact and not enabled by default.
++"""
++import numpy as np
++from scipy import sparse
++from scipy.sparse.linalg import splu,cg,LinearOperator
++from .slip import TOLERANCE
++
++# Use the first robust iteration's factorization as a preconditioner.
++# Direct fallback on any failed strict residual convergence.
++def integrate(a,b,step,weight,fixed,rounds=6):
++    links=np.arange(len(a),dtype=np.int32)
++    difference=sparse.csr_matrix((np.tile([-1.,1.],len(a)),(np.repeat(links,2),np.stack((a,b),-1).ravel())),shape=(len(a),len(fixed)))
++    trust=weight.astype(np.float64); reg=sparse.diags(1e-6+2.0*fixed)
++    for i in range(rounds):
++        weighted=difference.T @ sparse.diags(trust)
++        system=(weighted @ difference + reg).tocsc(); rhs=weighted@step
++        if i==0:
++            lu=splu(system,permc_spec='MMD_AT_PLUS_A',diag_pivot_thresh=0,options=dict(SymmetricMode=True)); value=lu.solve(rhs)
++            pre=LinearOperator(system.shape,matvec=lu.solve,dtype=np.float64)
++        else:
++            value, status=cg(system,rhs,x0=value,M=pre,rtol=1e-12,atol=1e-13,maxiter=45)
++            if status or np.linalg.norm(system@value-rhs)>1e-10*max(1,np.linalg.norm(rhs)):
++                lu=splu(system,permc_spec='MMD_AT_PLUS_A',diag_pivot_thresh=0,options=dict(SymmetricMode=True)); value=lu.solve(rhs)
++                pre=LinearOperator(system.shape,matvec=lu.solve,dtype=np.float64)
++        error=step-(value[b]-value[a]);trust=weight/np.sqrt(1+(error/TOLERANCE)**2)
++    return value,error

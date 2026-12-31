@@ -1,0 +1,425 @@
+{
+  "PHerc0800": {
+    "scroll": "PHerc0800",
+    "geometry": {
+      "original_resampled_shape": [
+        357,
+        371,
+        3
+      ],
+      "crop_shape": [
+        357,
+        371,
+        3
+      ],
+      "crop_origin_rc": [
+        0,
+        0
+      ],
+      "nodes": 64493,
+      "area_mm2": 172.0577654592096
+    },
+    "level": 2,
+    "planes": 9,
+    "records": [
+      {
+        "mode": "baseline",
+        "repair_seconds": 30.989776141999926,
+        "render_seconds": 0.37509768799998255,
+        "end_to_end_seconds": 31.364873829999908,
+        "coverage_chunks": 35,
+        "pixel_shape": [
+          9,
+          535,
+          556
+        ],
+        "pixels": 2677140,
+        "nonzero": 1291545,
+        "pixel_sha256": "5e39e072a781c785d3ab7af05e20ab9cf8e1b4f69d41455432ba7eb21f305b49",
+        "file_sha256": {
+          "x.tif": "b208511b4b26ec05e1d9adcaf7439fec7a9488d592e5e411db10d876f997861b",
+          "y.tif": "4c779ad7c53638b75c2e3bd461a5860ef9cb5929c194ba169a7207a5217ef324",
+          "z.tif": "402cbf85a500087dee89b30809667c037e6994327570d08d3124041e08b23924",
+          "warning.tif": "fe036f52d0055da0126d98928e191b82c85231ff2e566c9414de4ca59e794a0c",
+          "remaining.tif": "9315242edc4a72ca19a9f717e20560960b3330787658a76d0b0abf9816af4aff",
+          "slip.tif": "bf6d0417ecb38ba50b7a82dcf3c45fabc55282fc80121f261329dbd02cabc929"
+        }
+      },
+      {
+        "mode": "combo",
+        "repair_seconds": 15.132117691999952,
+        "render_seconds": 0.31642240999997284,
+        "end_to_end_seconds": 15.448540101999924,
+        "coverage_chunks": 35,
+        "pixel_shape": [
+          9,
+          535,
+          556
+        ],
+        "pixels": 2677140,
+        "nonzero": 1291545,
+        "pixel_sha256": "5e39e072a781c785d3ab7af05e20ab9cf8e1b4f69d41455432ba7eb21f305b49",
+        "file_sha256": {
+          "x.tif": "b208511b4b26ec05e1d9adcaf7439fec7a9488d592e5e411db10d876f997861b",
+          "y.tif": "4c779ad7c53638b75c2e3bd461a5860ef9cb5929c194ba169a7207a5217ef324",
+          "z.tif": "402cbf85a500087dee89b30809667c037e6994327570d08d3124041e08b23924",
+          "warning.tif": "fe036f52d0055da0126d98928e191b82c85231ff2e566c9414de4ca59e794a0c",
+          "remaining.tif": "3bc792e58b7fba47f4f0448a39ed9d7d11fd8546c58f09792e9d1033f71cfff0",
+          "slip.tif": "7947630b34daa846be7240adfbe9e5f5ac19ff09547845ae4e0bd95a3b3f7447"
+        }
+      },
+      {
+        "mode": "combo",
+        "repair_seconds": 15.337553354999955,
+        "render_seconds": 0.343902569000079,
+        "end_to_end_seconds": 15.681455924000034,
+        "coverage_chunks": 35,
+        "pixel_shape": [
+          9,
+          535,
+          556
+        ],
+        "pixels": 2677140,
+        "nonzero": 1291545,
+        "pixel_sha256": "5e39e072a781c785d3ab7af05e20ab9cf8e1b4f69d41455432ba7eb21f305b49",
+        "file_sha256": {
+          "x.tif": "b208511b4b26ec05e1d9adcaf7439fec7a9488d592e5e411db10d876f997861b",
+          "y.tif": "4c779ad7c53638b75c2e3bd461a5860ef9cb5929c194ba169a7207a5217ef324",
+          "z.tif": "402cbf85a500087dee89b30809667c037e6994327570d08d3124041e08b23924",
+          "warning.tif": "fe036f52d0055da0126d98928e191b82c85231ff2e566c9414de4ca59e794a0c",
+          "remaining.tif": "3bc792e58b7fba47f4f0448a39ed9d7d11fd8546c58f09792e9d1033f71cfff0",
+          "slip.tif": "7947630b34daa846be7240adfbe9e5f5ac19ff09547845ae4e0bd95a3b3f7447"
+        }
+      },
+      {
+        "mode": "baseline",
+        "repair_seconds": 30.750226450000014,
+        "render_seconds": 0.1803481180000972,
+        "end_to_end_seconds": 30.93057456800011,
+        "coverage_chunks": 35,
+        "pixel_shape": [
+          9,
+          535,
+          556
+        ],
+        "pixels": 2677140,
+        "nonzero": 1291545,
+        "pixel_sha256": "5e39e072a781c785d3ab7af05e20ab9cf8e1b4f69d41455432ba7eb21f305b49",
+        "file_sha256": {
+          "x.tif": "b208511b4b26ec05e1d9adcaf7439fec7a9488d592e5e411db10d876f997861b",
+          "y.tif": "4c779ad7c53638b75c2e3bd461a5860ef9cb5929c194ba169a7207a5217ef324",
+          "z.tif": "402cbf85a500087dee89b30809667c037e6994327570d08d3124041e08b23924",
+          "warning.tif": "fe036f52d0055da0126d98928e191b82c85231ff2e566c9414de4ca59e794a0c",
+          "remaining.tif": "9315242edc4a72ca19a9f717e20560960b3330787658a76d0b0abf9816af4aff",
+          "slip.tif": "bf6d0417ecb38ba50b7a82dcf3c45fabc55282fc80121f261329dbd02cabc929"
+        }
+      }
+    ],
+    "check": {
+      "valid_equal": true,
+      "warning_equal": true,
+      "max_displacement_voxel": 0.0,
+      "remaining_max_vox": 1.3113021850585938e-06,
+      "known_equal": true,
+      "pixels": 2677140,
+      "changed_pixels": 0,
+      "max_gray_delta": 0,
+      "mean_gray_delta": 0.0,
+      "geometry_gate": true
+    },
+    "median": {
+      "baseline": {
+        "repair_seconds": 30.87000129599997,
+        "render_seconds": 0.2777229030000399,
+        "end_to_end_seconds": 31.14772419900001
+      },
+      "combo": {
+        "repair_seconds": 15.234835523499953,
+        "render_seconds": 0.3301624895000259,
+        "end_to_end_seconds": 15.564998012999979
+      }
+    }
+  },
+  "PHerc0500P2": {
+    "scroll": "PHerc0500P2",
+    "geometry": {
+      "original_resampled_shape": [
+        752,
+        515,
+        3
+      ],
+      "crop_shape": [
+        384,
+        384,
+        3
+      ],
+      "crop_origin_rc": [
+        333,
+        93
+      ],
+      "nodes": 101108,
+      "area_mm2": 326.02778932712084
+    },
+    "level": 2,
+    "planes": 9,
+    "records": [
+      {
+        "mode": "baseline",
+        "repair_seconds": 38.094381498000075,
+        "render_seconds": 0.44718550300001425,
+        "end_to_end_seconds": 38.54156700100009,
+        "coverage_chunks": 51,
+        "pixel_shape": [
+          9,
+          576,
+          576
+        ],
+        "pixels": 2985984,
+        "nonzero": 1977417,
+        "pixel_sha256": "82cb7a114f5993a0375d931c21a52319ef17561aa1d51f15f1df458215957d43",
+        "file_sha256": {
+          "x.tif": "aa23b9b94eff99d4961a7fe13deabcf58821253ef52a42d2e312f3d162614d27",
+          "y.tif": "168c981d61a5571a1f3ca2cf7ef182eaf7098cc0c1b581f1e21140d64a14f5f4",
+          "z.tif": "d0d87359f2d2f1b121777d6157e00c94384428624c26a849463f3dae99359829",
+          "warning.tif": "dd27f6e9717c47662ce3b18cf38209fdff948ec7bd30ede06564bf8f1b0b1149",
+          "remaining.tif": "8af2caf09d2c088065965fff2dbc26adbd24d594ee177203aa19df13aa6eac18",
+          "slip.tif": "7aae4decadb74607e0134b286a6fe7dd11be1cf1bb45241c48ce61c3fd1bfd01"
+        }
+      },
+      {
+        "mode": "combo",
+        "repair_seconds": 37.43100083799993,
+        "render_seconds": 0.4241284460000543,
+        "end_to_end_seconds": 37.855129283999986,
+        "coverage_chunks": 51,
+        "pixel_shape": [
+          9,
+          576,
+          576
+        ],
+        "pixels": 2985984,
+        "nonzero": 1977417,
+        "pixel_sha256": "3741933d0dc0ba20afaf94c456e2b78c10d632c58d03f4e48989399b9ffa3a91",
+        "file_sha256": {
+          "x.tif": "eeb985ffdb31c343e2a8c4fffac2833960e9b320522a4c969a8c160e28e6bc0b",
+          "y.tif": "c6fb7772dd2fd7f2eaccee4bd4d3e7ee1c11174fe8e68cb19613d6901de14392",
+          "z.tif": "38eb7599c1bec8bbe0a54a7a89fa3566d038732345830bdf3a0ff2a32534723d",
+          "warning.tif": "dd27f6e9717c47662ce3b18cf38209fdff948ec7bd30ede06564bf8f1b0b1149",
+          "remaining.tif": "4d70aa9132a87422639108764ac2805a93842ffa6f379880aa739e87fb1cf0eb",
+          "slip.tif": "9c5fa9e2ac4020d3fe25b076ba30f64483e7914bb5c09a8fa3ed7d525d105458"
+        }
+      },
+      {
+        "mode": "combo",
+        "repair_seconds": 32.02070518599999,
+        "render_seconds": 0.2884636040000714,
+        "end_to_end_seconds": 32.30916879000006,
+        "coverage_chunks": 51,
+        "pixel_shape": [
+          9,
+          576,
+          576
+        ],
+        "pixels": 2985984,
+        "nonzero": 1977417,
+        "pixel_sha256": "3741933d0dc0ba20afaf94c456e2b78c10d632c58d03f4e48989399b9ffa3a91",
+        "file_sha256": {
+          "x.tif": "eeb985ffdb31c343e2a8c4fffac2833960e9b320522a4c969a8c160e28e6bc0b",
+          "y.tif": "c6fb7772dd2fd7f2eaccee4bd4d3e7ee1c11174fe8e68cb19613d6901de14392",
+          "z.tif": "38eb7599c1bec8bbe0a54a7a89fa3566d038732345830bdf3a0ff2a32534723d",
+          "warning.tif": "dd27f6e9717c47662ce3b18cf38209fdff948ec7bd30ede06564bf8f1b0b1149",
+          "remaining.tif": "4d70aa9132a87422639108764ac2805a93842ffa6f379880aa739e87fb1cf0eb",
+          "slip.tif": "9c5fa9e2ac4020d3fe25b076ba30f64483e7914bb5c09a8fa3ed7d525d105458"
+        }
+      },
+      {
+        "mode": "baseline",
+        "repair_seconds": 35.95429295100007,
+        "render_seconds": 0.19479529400007323,
+        "end_to_end_seconds": 36.149088245000144,
+        "coverage_chunks": 51,
+        "pixel_shape": [
+          9,
+          576,
+          576
+        ],
+        "pixels": 2985984,
+        "nonzero": 1977417,
+        "pixel_sha256": "82cb7a114f5993a0375d931c21a52319ef17561aa1d51f15f1df458215957d43",
+        "file_sha256": {
+          "x.tif": "aa23b9b94eff99d4961a7fe13deabcf58821253ef52a42d2e312f3d162614d27",
+          "y.tif": "168c981d61a5571a1f3ca2cf7ef182eaf7098cc0c1b581f1e21140d64a14f5f4",
+          "z.tif": "d0d87359f2d2f1b121777d6157e00c94384428624c26a849463f3dae99359829",
+          "warning.tif": "dd27f6e9717c47662ce3b18cf38209fdff948ec7bd30ede06564bf8f1b0b1149",
+          "remaining.tif": "8af2caf09d2c088065965fff2dbc26adbd24d594ee177203aa19df13aa6eac18",
+          "slip.tif": "7aae4decadb74607e0134b286a6fe7dd11be1cf1bb45241c48ce61c3fd1bfd01"
+        }
+      }
+    ],
+    "check": {
+      "valid_equal": true,
+      "warning_equal": true,
+      "max_displacement_voxel": 0.00048828125,
+      "remaining_max_vox": 0.00029909610748291016,
+      "known_equal": true,
+      "pixels": 2985984,
+      "changed_pixels": 1,
+      "max_gray_delta": 1,
+      "mean_gray_delta": 3.3489797668038406e-07,
+      "geometry_gate": true
+    },
+    "median": {
+      "baseline": {
+        "repair_seconds": 37.02433722450007,
+        "render_seconds": 0.32099039850004374,
+        "end_to_end_seconds": 37.34532762300012
+      },
+      "combo": {
+        "repair_seconds": 34.72585301199996,
+        "render_seconds": 0.35629602500006285,
+        "end_to_end_seconds": 35.08214903700002
+      }
+    }
+  },
+  "PHerc0814": {
+    "scroll": "PHerc0814",
+    "geometry": {
+      "original_resampled_shape": [
+        857,
+        3164,
+        3
+      ],
+      "crop_shape": [
+        384,
+        384,
+        3
+      ],
+      "crop_origin_rc": [
+        157,
+        1177
+      ],
+      "nodes": 123142,
+      "area_mm2": 383.39786336643766
+    },
+    "level": 2,
+    "planes": 9,
+    "records": [
+      {
+        "mode": "baseline",
+        "repair_seconds": 60.65746734600009,
+        "render_seconds": 0.6450735130000567,
+        "end_to_end_seconds": 61.302540859000146,
+        "coverage_chunks": 44,
+        "pixel_shape": [
+          9,
+          576,
+          576
+        ],
+        "pixels": 2985984,
+        "nonzero": 2468430,
+        "pixel_sha256": "83d7291cc5eebc6833efbdb4673c7afa81440b4c8185c235f0050cf36603efc0",
+        "file_sha256": {
+          "x.tif": "8d124b9fefad9ca977cc99f3c5faf0543764f5f3f58dc46b15ad2be9709d10bf",
+          "y.tif": "ca2ed920aec6364b000b7a237c4677be3a603659567ed6a69d86ae9c2df4e382",
+          "z.tif": "8e3d5f377f2c9b2b0db04a882bdd4f6dbf14ba47bcf968a1bd0dde8df842c8f0",
+          "warning.tif": "18f115ab0fcf1d6532ba721ec1700618133a1d0cd90049a34528cd4e8bc08e1c",
+          "remaining.tif": "6a6121f95a3472fd50e30502d3dac8a0cd40b652316b4b0ea39791ace6031d37",
+          "slip.tif": "52795d859f176e68f70ee5d043c40e41691c1b256dc2677b668a1ab0e38477b7"
+        }
+      },
+      {
+        "mode": "combo",
+        "repair_seconds": 52.04930470199997,
+        "render_seconds": 0.4653995760000953,
+        "end_to_end_seconds": 52.51470427800007,
+        "coverage_chunks": 44,
+        "pixel_shape": [
+          9,
+          576,
+          576
+        ],
+        "pixels": 2985984,
+        "nonzero": 2468430,
+        "pixel_sha256": "5780202d8484b82ed98138cee0a1e927f25e01b8d0370869350cb2060e1d4c91",
+        "file_sha256": {
+          "x.tif": "cd20d749c6a8bf919634c5b35825877cc7486e31993ef31e81e608368de35d33",
+          "y.tif": "8c3816f1742be1b5f6be5f3b54a69d669bdabbbbcc8f67dc34e96afb4c2fcd3b",
+          "z.tif": "854591ec8b15207e59de7df2cb05b08da5bd8d668509027873303c4e1cf0e6a4",
+          "warning.tif": "18f115ab0fcf1d6532ba721ec1700618133a1d0cd90049a34528cd4e8bc08e1c",
+          "remaining.tif": "9be7fd5d09cb3c82849d2b602ca910f2c38d2b672dbcc4ed0a3d99be93ce335e",
+          "slip.tif": "23d97a383bd196db81e63f211f7edefe0040ba91e6e8b8c0d7ec6aa73441d4d9"
+        }
+      },
+      {
+        "mode": "combo",
+        "repair_seconds": 51.555713534999995,
+        "render_seconds": 0.21818457099993793,
+        "end_to_end_seconds": 51.77389810599993,
+        "coverage_chunks": 44,
+        "pixel_shape": [
+          9,
+          576,
+          576
+        ],
+        "pixels": 2985984,
+        "nonzero": 2468430,
+        "pixel_sha256": "5780202d8484b82ed98138cee0a1e927f25e01b8d0370869350cb2060e1d4c91",
+        "file_sha256": {
+          "x.tif": "cd20d749c6a8bf919634c5b35825877cc7486e31993ef31e81e608368de35d33",
+          "y.tif": "8c3816f1742be1b5f6be5f3b54a69d669bdabbbbcc8f67dc34e96afb4c2fcd3b",
+          "z.tif": "854591ec8b15207e59de7df2cb05b08da5bd8d668509027873303c4e1cf0e6a4",
+          "warning.tif": "18f115ab0fcf1d6532ba721ec1700618133a1d0cd90049a34528cd4e8bc08e1c",
+          "remaining.tif": "9be7fd5d09cb3c82849d2b602ca910f2c38d2b672dbcc4ed0a3d99be93ce335e",
+          "slip.tif": "23d97a383bd196db81e63f211f7edefe0040ba91e6e8b8c0d7ec6aa73441d4d9"
+        }
+      },
+      {
+        "mode": "baseline",
+        "repair_seconds": 54.90959490700004,
+        "render_seconds": 0.21360361400002148,
+        "end_to_end_seconds": 55.12319852100006,
+        "coverage_chunks": 44,
+        "pixel_shape": [
+          9,
+          576,
+          576
+        ],
+        "pixels": 2985984,
+        "nonzero": 2468430,
+        "pixel_sha256": "83d7291cc5eebc6833efbdb4673c7afa81440b4c8185c235f0050cf36603efc0",
+        "file_sha256": {
+          "x.tif": "8d124b9fefad9ca977cc99f3c5faf0543764f5f3f58dc46b15ad2be9709d10bf",
+          "y.tif": "ca2ed920aec6364b000b7a237c4677be3a603659567ed6a69d86ae9c2df4e382",
+          "z.tif": "8e3d5f377f2c9b2b0db04a882bdd4f6dbf14ba47bcf968a1bd0dde8df842c8f0",
+          "warning.tif": "18f115ab0fcf1d6532ba721ec1700618133a1d0cd90049a34528cd4e8bc08e1c",
+          "remaining.tif": "6a6121f95a3472fd50e30502d3dac8a0cd40b652316b4b0ea39791ace6031d37",
+          "slip.tif": "52795d859f176e68f70ee5d043c40e41691c1b256dc2677b668a1ab0e38477b7"
+        }
+      }
+    ],
+    "check": {
+      "valid_equal": true,
+      "warning_equal": true,
+      "max_displacement_voxel": 0.000244140625,
+      "remaining_max_vox": 0.00019979476928710938,
+      "known_equal": true,
+      "pixels": 2985984,
+      "changed_pixels": 7,
+      "max_gray_delta": 1,
+      "mean_gray_delta": 2.344285836762689e-06,
+      "geometry_gate": true
+    },
+    "median": {
+      "baseline": {
+        "repair_seconds": 57.783531126500066,
+        "render_seconds": 0.42933856350003907,
+        "end_to_end_seconds": 58.212869690000105
+      },
+      "combo": {
+        "repair_seconds": 51.802509118499984,
+        "render_seconds": 0.3417920735000166,
+        "end_to_end_seconds": 52.144301192
+      }
+    }
+  }
+}
